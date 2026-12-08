@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-terracotta-50: #fdf6f3;
+  --color-terracotta-100: #fcebe6;
+  --color-terracotta-200: #f7d5ca;
+  --color-terracotta-300: #f0b4a2;
+  --color-terracotta-400: #e47d63;
+  --color-terracotta-500: #d9532f;
+  --color-terracotta-600: #c84b27;
+  --color-terracotta-700: #a7391d;
+  --color-terracotta-800: #8a321d;
+  --color-terracotta-900: #712d1e;
+
+  --color-ink-50: #f2f5f7;
+  --color-ink-100: #e1e7eb;
+  --color-ink-200: #c4cfd6;
+  --color-ink-300: #9cb0bc;
+  --color-ink-400: #6d8999;
+  --color-ink-500: #4f6d7e;
+  --color-ink-600: #3e5665;
+  --color-ink-700: #344653;
+  --color-ink-800: #1b2a32;
+  --color-ink-900: #131f24;
+
+  --color-cream-50: #fefdfa;
+  --color-cream-100: #fbf9f5;
+  --color-cream-200: #f4efe6;
+  --color-cream-300: #e8dfd1;
+  --color-cream-400: #d8c7b3;
+  --color-cream-500: #c4ad94;
+
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+}
+
+:root {
+  --background: #fbf9f5;
+  --foreground: #1b2a32;
+  --card-bg: #ffffff;
+  --border-color: #e8dfd1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #131f24;
+    --foreground: #f4efe6;
+    --card-bg: #1b2a32;
+    --border-color: #2b3d47;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  background-image: radial-gradient(#e8dfd1 0.75px, transparent 0.75px);
+  background-size: 24px 24px;
+}
+
+/* Custom Typography Utilities */
+.font-heading {
+  font-family: var(--font-serif);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: #d8c7b3;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c84b27;
+}
+
+/* Trust Card Stamp/Badge Accent */
+.bulletin-border {
+  border: 1px solid #e8dfd1;
+  box-shadow: 0 4px 12px -2px rgba(27, 42, 50, 0.05), 0 2px 4px -1px rgba(27, 42, 50, 0.03);
+}
+
+.bulletin-border:hover {
+  box-shadow: 0 10px 24px -4px rgba(217, 83, 47, 0.12), 0 4px 8px -2px rgba(27, 42, 50, 0.05);
+}
+
+/* Subtle Shimmer for loading states */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, #f4efe6 25%, #fefdfa 50%, #f4efe6 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
